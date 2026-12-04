@@ -38,7 +38,6 @@ customEnvVars:
   RPS_BASE_URL: http://report-processing-service.demis.svc.cluster.local/
   NES_BASE_URL: http://notification-processing-service.demis.svc.cluster.local/
   FEATURE_FLAG_DISEASE_STRICT: "false"
-  FEATURE_FLAG_REFERENCE_FIELD: "false"
 
 # Define custom Container Entrypoint and Arguments (e.g. JVM Tuning)
 # If not given, the Entrypoint defined in Dockerfile will be used

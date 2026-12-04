@@ -58,6 +58,8 @@ import org.wiremock.spring.EnableWireMock;
 class HeaderForwardingTest {
   private MockMvc mockMvc;
   private static final WireMockServer NPS_SERVER = new WireMockServer(7070);
+  private static final String TRACEPARENT =
+      "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01";
 
   @BeforeEach
   void init(WebApplicationContext context) {
@@ -79,6 +81,8 @@ class HeaderForwardingTest {
     headers.set("x-fhir-api-submission-type", "pathogen");
     headers.set("x-fhir-api-version", "v6");
     headers.set("x-fhir-profile", "fhir-profile-snapshots");
+    headers.set("traceparent", TRACEPARENT);
+    headers.set("tracestate", "vendor=value");
 
     Assertions.assertNotNull(jsonContent);
     mockMvc
@@ -96,6 +100,8 @@ class HeaderForwardingTest {
             .withHeader("x-fhir-api-request-origin", WireMock.equalTo("internal"))
             .withHeader("x-fhir-api-submission-type", WireMock.equalTo("pathogen"))
             .withHeader("x-fhir-api-version", WireMock.equalTo("v6"))
-            .withHeader("x-fhir-profile", WireMock.equalTo("fhir-profile-snapshots")));
+            .withHeader("x-fhir-profile", WireMock.equalTo("fhir-profile-snapshots"))
+            .withHeader("traceparent", WireMock.equalTo(TRACEPARENT))
+            .withHeader("tracestate", WireMock.equalTo("vendor=value")));
   }
 }

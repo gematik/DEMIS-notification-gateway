@@ -51,7 +51,9 @@ final class FhirRequestInterceptor extends SimpleRequestHeaderInterceptor {
           "x-fhir-profile",
           "x-api-version",
           "x-fhir-package",
-          "x-fhir-package-version");
+          "x-fhir-package-version",
+          "traceparent",
+          "tracestate");
 
   @Override
   public void interceptRequest(IHttpRequest theRequest) {

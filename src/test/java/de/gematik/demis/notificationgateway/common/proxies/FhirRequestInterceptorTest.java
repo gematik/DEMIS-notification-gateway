@@ -55,6 +55,8 @@ class FhirRequestInterceptorTest {
     final String identifier = "TestClient";
     final String submissionType = "pathogen";
     final String requestOrigin = "internal";
+    final String traceparent = "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01";
+    final String tracestate = "vendor=value";
 
     when(httpServletRequest.getHeader("x-api-version")).thenReturn(apiVersion);
     when(httpServletRequest.getHeader("x-fhir-package")).thenReturn(fhirPackage);
@@ -64,6 +66,8 @@ class FhirRequestInterceptorTest {
     when(httpServletRequest.getHeader("x-fhir-api-version")).thenReturn(fhirPackageVersion);
     when(httpServletRequest.getHeader("x-fhir-api-submission-type")).thenReturn(submissionType);
     when(httpServletRequest.getHeader("x-fhir-api-request-origin")).thenReturn(requestOrigin);
+    when(httpServletRequest.getHeader("traceparent")).thenReturn(traceparent);
+    when(httpServletRequest.getHeader("tracestate")).thenReturn(tracestate);
 
     IHttpRequest mockRequest = mock(IHttpRequest.class);
     FhirRequestInterceptor interceptor = new FhirRequestInterceptor(identifier, httpServletRequest);
@@ -82,6 +86,8 @@ class FhirRequestInterceptorTest {
     verify(mockRequest).addHeader("x-fhir-api-version", fhirPackageVersion);
     verify(mockRequest).addHeader("x-fhir-api-submission-type", submissionType);
     verify(mockRequest).addHeader("x-fhir-api-request-origin", requestOrigin);
+    verify(mockRequest).addHeader("traceparent", traceparent);
+    verify(mockRequest).addHeader("tracestate", tracestate);
     verifyNoMoreInteractions(mockRequest);
   }
 }
